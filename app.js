@@ -7,7 +7,6 @@ const fromCurr = document.querySelector(".from select");
 const toCurr = document.querySelector(".to select");
 const msg = document.querySelector(".msg");
 
-// Populate dropdowns
 for (let select of dropdowns) {
   for (let currCode in countryList) {
     let newOption = document.createElement("option");
@@ -28,7 +27,6 @@ for (let select of dropdowns) {
   });
 }
 
-// Update exchange rate
 const updateExchangeRate = async () => {
   let amount = document.querySelector(".amount input");
   let amtVal = amount.value;
@@ -56,7 +54,6 @@ const updateExchangeRate = async () => {
   }
 };
 
-// Update flag
 const updateFlag = (element) => {
   let currCode = element.value;
   let countryCode = countryList[currCode];
@@ -65,13 +62,11 @@ const updateFlag = (element) => {
   img.src = newSrc;
 };
 
-// Button click
 btn.addEventListener("click", (evt) => {
   evt.preventDefault();
   updateExchangeRate();
 });
 
-// Load default conversion
 window.addEventListener("load", () => {
   updateExchangeRate();
 });
